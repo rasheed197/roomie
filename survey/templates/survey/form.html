@@ -1,0 +1,81 @@
+{% extends "survey/base.html" %}
+{% load static %}
+
+{% block title %} Survey Form {% endblock %}
+
+{% block content %}
+<div class="container ">
+    <header class="header">
+        <h1 id="title">
+            Roommate Recommender Survey
+        </h1>
+        <p id="description">
+            Thank you for taking the time to help us to improve the platform
+        </p>
+    </header>
+    <form method="post" id="survey-form">
+        {% csrf_token %}
+
+        <h2>Personal Information</h2>
+
+        <!-- Text section -->
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            {{ form.user_name }}
+        </div>
+        <!-- end of text section -->
+
+        <!-- Type Email section -->
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" name="user_email" id="email" class="formControl" placeholder="Enter your Email" required value="{{ request.user.email }}" disabled>
+        </div>
+        <!-- end of Email section -->
+
+        <!-- Type Number section -->
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            {% comment %} <input type="number" name="user_phone" id="phone" class="formControl" placeholder="Enter your phone number" required> {% endcomment %}
+            {{ form.user_phone }}
+        </div>
+        <!-- end of Number section -->
+
+        <!-- radio button section -->
+        <div>
+            <p id="quest"><label for="id_gender_others">Gender</label></p>
+            {% comment %} <input type="text" name="gender_others" placeholder="Please specify if others" class="formControl" id="id_gender_others" style="display: block;"> {% endcomment %}
+            {{ form.user_gender }}
+            {{ form.user_gender_others }}
+        </div>
+        <!-- end of radio button -->
+
+        <!-- radio button section -->
+        <div class="form-group">
+
+            {% for section_with_questions in sections_with_questions %}
+                <h2>{{ section_with_questions.section.section_title }}</h2>
+                {% for question in section_with_questions.questions %}
+                    <div>
+                        <p id="quest">{{ question.label_tag }}</p>
+                        {{ question }}
+                    </div>
+                    <br>
+                {% endfor %}
+            {% endfor %}
+        <!-- end of radio button -->
+
+        <!-- Textarea section -->
+        <div class="form-group">
+            <p id="quest">What other things would you like your roommate to know about you:</p>
+            {{ form.additional_comment }}
+        </div>
+
+        <div class="form-group">
+            <button type="submit" id="submit" class="btn">Submit</button>
+        </div>
+    </form>
+</div>
+<script src="{% static 'survey/survey.js' %}"></script>
+{% endblock %}
+
+    

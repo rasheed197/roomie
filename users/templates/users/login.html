@@ -1,0 +1,116 @@
+{% extends "users/base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+
+
+
+<div class="register-container ">
+
+{% for message in messages %}
+
+    {% if message.tags == "success" %}
+        <div class="wrapper" id="alert-wrapper">
+            <div class="alert_wrapper">
+                <div class="alert_item third_item">
+                    <div class="icon">
+                        <ion-icon name="checkmark"></ion-icon>
+                        </div>
+                        <div class="text">
+                        <h3>Success!</h3>
+                        <p>{{ message }}</p>
+                        </div>
+                        <div class="close">
+                        <ion-icon name="close" class="close-alert-message"></ion-icon>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+    {% elif message.tags == "info" %}
+
+    <div class="wrapper" id="alert-wrapper">
+        <div class="alert_wrapper">
+            <div class="alert_item first_item">
+                <div class="icon">
+                <ion-icon name="information"></ion-icon>
+                </div>
+                <div class="text">
+                <h3>Error!</h3>
+                <p>{{ message }}</p>
+                </div>
+                <div class="close">
+                    <ion-icon name="close" class="close-alert-message"></ion-icon>
+                </div>
+            </div>
+        </div>
+    </div>    
+
+        
+    {% endif %}
+{% endfor %}
+
+    <div class="container">
+        <div class="forms">
+            
+            <div class="form login">
+
+                <span class="title">Login</span>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="error" style="color: red; font-weight: bold;">
+                            {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="input-field">
+                        <input type="text" placeholder="Enter your username" name="username" required>
+                        <i class="uil uil-envelope icon"></i>
+                    </div>
+
+                    <div class="input-field">
+                        <input type="password" class="password" placeholder="Enter your password" name="password" required>
+                        <i class="uil uil-lock icon"></i>
+                        <i class="uil uil-eye-slash showHidePw"></i>
+                    </div>
+                    
+
+                    <div class="checkbox-text">
+                        <div class="checkbox-content">
+                            <input type="checkbox" id="logCheck">
+                            <label for="logCheck" class="text">Remember me</label>
+                        </div>
+                        
+                        <a href="#" class="text">Forgot password?</a>
+                    </div>
+
+                    <div class="input-field button">
+                        <input type="submit" value="Login">
+                    </div>
+
+                </form>
+
+                <div class="login-signup">
+                    <span class="text">Not a member?
+                        <a href="{% url 'register' %}" class="text signup-link">Signup Now</a>
+                    </span>
+                </div>
+            </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="{% static 'script.js' %}"></script>
+{% endblock %}
+
+    
+

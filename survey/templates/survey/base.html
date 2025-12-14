@@ -1,0 +1,30 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===== Iconscout CSS ===== -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
+    <title>{% block title %} {% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'survey/form.css' %}">
+</head>
+<body>
+
+    {% if user.is_authenticated %}
+        <div class="topnav">
+            <a href="{% url 'homepage' %}">HOME</a> |
+            <a href="/survey/1">TAKE SURVEY</a> |
+            <a href="{% url 'survey:recommendations' %}">FIND MATCH</a> |
+            <a href="{% url 'survey:feedback' %}">FEEDBACK</a> |
+        </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

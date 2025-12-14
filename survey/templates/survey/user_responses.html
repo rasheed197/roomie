@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Responses</title>
+</head>
+<body>
+    <h1>Responses by {{ user.username }}</h1>
+    <ul>
+        {% for response in responses %}
+            
+            <li>{{ response.question.question_text }}: {{ response.other_text|default_if_none:response.choice.choice_text }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

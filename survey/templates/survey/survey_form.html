@@ -1,0 +1,61 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+<h1>{{ survey_title }}</h1>
+<form method="post">
+    {% csrf_token %}
+    {% comment %} {% load survey_tags %} {% endcomment %}
+    {% for section_with_questions in sections_with_questions %}
+        <h2>{{ section_with_questions.section.section_title }}</h2>
+        {% for question in section_with_questions.questions %}
+            <div>
+                {{ question.label_tag }}
+                {{ question }}
+            </div>
+            <br>
+        {% endfor %}
+    {% endfor %}
+    <button type="submit">Submit</button>
+</form>
+<br>
+<a href="{% url 'survey:user_responses' user_id=request.user.id %}">View your responses</a>
+{% endblock %}
+
+{% block script %}
+    <script>
+        document.querySelectorAll('input[type=text]').forEach(function(textInput) {
+            textInput.style.display = 'none';
+        })
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('input[type=radio]').forEach(function(radio) {
+                radio.addEventListener('change', function() {
+                    let fieldName = this.name;
+                    let othersField = document.getElementById('id_' + fieldName + '_others');
+                    let selectedText = this.getAttribute('data-text');  // Get the text from the data-text attribute
+                    
+                    if (selectedText === 'Other (please specify):') {
+                        othersField.style.display = 'block';
+                        othersField.required = true;
+                    } else if (fieldName === "question_16" && selectedText === "Yes") {
+                        othersField.style.display = 'block';
+                        othersField.required = true;
+                    } else {
+                        othersField.style.display = 'none';
+                        othersField.required = false;
+                    }
+                });
+            });
+        
+            // Show the "Others" field if it has an initial value
+            document.querySelectorAll('input[type=text]').forEach(function(textField) {
+                if (textField.value) {
+                    textField.style.display = 'block';
+                }
+            });
+        });
+        
+        
+    </script>
+{% endblock %}
+
